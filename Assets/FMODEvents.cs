@@ -11,6 +11,10 @@ public class FMODEvents : MonoBehaviour
     [field: Header("Purchase")]
     [field: SerializeField] public EventReference Purchase { get; private set; }
 
+    [field: Header("Round Changing Music")]
+    [field: SerializeField] public EventReference RoundEndingMusic { get; private set; }
+    [field: SerializeField] public EventReference RoundStartingMusic { get; private set; }
+
     private void Awake()
     {
         if (Instance != null)

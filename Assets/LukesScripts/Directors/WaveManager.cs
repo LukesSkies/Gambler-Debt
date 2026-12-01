@@ -1,6 +1,8 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using FMODUnity;
+using FMOD.Studio;
 
 [DefaultExecutionOrder(-10000)]
 [DisallowMultipleComponent]
@@ -18,9 +20,19 @@ public sealed class WaveManager : MonoBehaviour
 
     [Header("Optional HUD")]
     [SerializeField] private TMP_Text roundNumberText;
+    [SerializeField] private TextMeshProUGUI _roundChangeText;
+
+    [Header("Fade In Time")]
+    [SerializeField] private float _hudFadeInTime;
 
     [Header("Start")]
     [SerializeField] private bool startFirstWaveAutomatically = true;
+
+    [Header("Player Referance")]
+    [SerializeField] private Transform _playerTransform;
+
+    private EventInstance RoundEndingMusicInstance;
+    private EventInstance RoundStartingMusicInstance;
 
     private WaveDirector waveDirector;
     private WaveSpawner waveSpawner;
@@ -30,10 +42,13 @@ public sealed class WaveManager : MonoBehaviour
     private RoundSystem roundSystem;
 
     private int currentRound;
+    private int _roundChangeNumber;
     private int currentPlayerCount = 1;
     private float lastIntermissionUsed;
+    private float _nextRoundCountdown;
     private bool waveActive;
     private bool runInitialized;
+    private bool _startTextTimer;
     private WaveState state = WaveState.WaitingToStart;
     private Coroutine intermissionCoroutine;
     private Coroutine completionCoroutine;
@@ -58,6 +73,15 @@ public sealed class WaveManager : MonoBehaviour
 
     private IEnumerator Start()
     {
+        RoundEndingMusicInstance = AudioManager.Instance.CreateEventInstance(FMODEvents.Instance.RoundEndingMusic);
+        RoundStartingMusicInstance = AudioManager.Instance.CreateEventInstance(FMODEvents.Instance.RoundStartingMusic);
+
+        if(_roundChangeText != null)
+        {
+            _roundChangeText.color = new Color(_roundChangeText.color.r, _roundChangeText.color.g,
+                _roundChangeText.color.b, 0);
+        }
+
         // Allow the existing GameManager, RoundSystem and spawn points to initialise.
         yield return null;
         yield return new WaitForEndOfFrame();
@@ -87,6 +111,27 @@ public sealed class WaveManager : MonoBehaviour
             waveSpawner.IsWaveCleared && completionCoroutine == null)
         {
             completionCoroutine = StartCoroutine(CompleteAfterDestroyCallbacks());
+        }
+
+        if (RoundStartingMusicInstance.isValid())
+        {
+            RoundStartingMusicInstance.set3DAttributes(RuntimeUtils.To3DAttributes(_playerTransform));
+        }
+
+        if (RoundEndingMusicInstance.isValid())
+        {
+            RoundEndingMusicInstance.set3DAttributes(RuntimeUtils.To3DAttributes(_playerTransform));
+        }
+
+        if (_startTextTimer)
+        {
+            _nextRoundCountdown -= Time.deltaTime;
+        }
+
+        if (_roundChangeText != null && _roundChangeText.gameObject.activeInHierarchy)
+        {
+            _roundChangeText.text = $"Round {_roundChangeNumber} Complete!\n\n" +
+                $"Next round starts in {_nextRoundCountdown:0} seconds";
         }
     }
 
@@ -179,6 +224,16 @@ public sealed class WaveManager : MonoBehaviour
         waveActive = true;
         state = WaveState.Active;
         Debug.Log($"WaveManager started Round {currentRound}: {configuration.totalDemonCount} demons, {currentPlayerCount} player(s).", this);
+
+        _startTextTimer = false;
+
+        StopRoundMusic(true);
+        PlayRoundMusic(false);
+
+        if (_roundChangeText != null && currentRound != 1)
+        {
+            StartCoroutine(FadeOutNewRoundText());
+        }
     }
 
     private IEnumerator CompleteAfterDestroyCallbacks()
@@ -209,6 +264,19 @@ public sealed class WaveManager : MonoBehaviour
         lastIntermissionUsed = Mathf.Max(0f, intermission);
         intermissionCoroutine = StartCoroutine(BeginNextWaveAfterIntermission(lastIntermissionUsed));
         Debug.Log($"WaveManager cleared Round {currentRound}. Next wave in {lastIntermissionUsed:F1} seconds.", this);
+
+        _startTextTimer = true;
+        _nextRoundCountdown = lastIntermissionUsed;
+
+        StopRoundMusic(false);
+        PlayRoundMusic(true);
+
+        _roundChangeNumber = currentRound;
+
+        if (_roundChangeText != null)
+        {
+            StartCoroutine(FadeInNewRoundText());
+        }
     }
 
     private IEnumerator BeginNextWaveAfterIntermission(float seconds)
@@ -269,5 +337,73 @@ public sealed class WaveManager : MonoBehaviour
         if (waveSpawner == null) waveSpawner = FindFirstObjectByType<WaveSpawner>();
         if (recorder == null) recorder = WavePerformanceRecorder.Instance != null ? WavePerformanceRecorder.Instance : FindFirstObjectByType<WavePerformanceRecorder>();
         if (tempoDirector == null) tempoDirector = TempoDirector.Instance != null ? TempoDirector.Instance : FindFirstObjectByType<TempoDirector>();
+    }
+
+    private void PlayRoundMusic(bool roundEnding)
+    {
+        //Round Ending Music
+        if (roundEnding)
+        {
+            RoundEndingMusicInstance.start();
+        }
+
+        //Round Starting Music
+        else
+        {
+            RoundStartingMusicInstance.start();
+        }
+    }
+
+    private void StopRoundMusic(bool roundEnding)
+    {
+        //Round Ending Music
+        if (roundEnding)
+        {
+            RoundEndingMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        }
+
+        //Round Starting Music
+        else
+        {
+            RoundStartingMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        }
+    }
+
+    private IEnumerator FadeInNewRoundText()
+    {
+        float duration = _hudFadeInTime; 
+        float currentTime = 0f;
+        while (currentTime < duration)
+        {
+            float alpha = Mathf.Lerp(0, 1, currentTime / duration);
+
+            _roundChangeText.color = new Color(_roundChangeText.color.r, _roundChangeText.color.g, 
+                _roundChangeText.color.b, alpha);
+
+            currentTime += Time.deltaTime;
+            yield return null;
+        }
+        _roundChangeText.color = new Color(_roundChangeText.color.r, _roundChangeText.color.g,
+                _roundChangeText.color.b, 1);
+        yield break;
+    }
+
+    private IEnumerator FadeOutNewRoundText()
+    {
+        float duration = _hudFadeInTime;
+        float currentTime = 0f;
+        while (currentTime < duration)
+        {
+            float alpha = Mathf.Lerp(1, 0, currentTime / duration);
+
+            _roundChangeText.color = new Color(_roundChangeText.color.r, _roundChangeText.color.g,
+                _roundChangeText.color.b, alpha);
+
+            currentTime += Time.deltaTime;
+            yield return null;
+        }
+        _roundChangeText.color = new Color(_roundChangeText.color.r, _roundChangeText.color.g,
+                _roundChangeText.color.b, 0);
+        yield break;
     }
 }
