@@ -9,6 +9,7 @@ public class SettingsMenu : MonoBehaviour
 {
     private Transform _gameplayOptions;
     private Transform _graphicOptions;
+    private Transform _audioOptions;
     
     //Gameplay Settings
     private TextMeshProUGUI _playerFieldOfViewText;
@@ -24,6 +25,7 @@ public class SettingsMenu : MonoBehaviour
     private Slider _controllerAimSensitivity;
 
     //Graphic Settings
+    [Header("Graphic")]
     [SerializeField] private TMP_Dropdown _resolutionDropdown;
     [SerializeField] private Toggle _vsyncToggle;
     [SerializeField] private TMP_Dropdown _fullscreenDropdown;
@@ -31,6 +33,12 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private TMP_Dropdown _shadowsDropdown;
     [SerializeField] private TMP_Dropdown _softShadowQualityDropdown;
     [SerializeField] private TMP_Dropdown _textureQualityDropdown;
+
+    //Sound Settings
+    [Header("Sound")]
+    [SerializeField] private Slider _masterVolume;
+    [SerializeField] private Slider _gameplayVolume;
+    [SerializeField] private Slider _musicVolume;
 
     public bool SettingsHasChanged;
     public bool SettingsApplied;
@@ -62,6 +70,7 @@ public class SettingsMenu : MonoBehaviour
 
         _gameplayOptions = transform.Find("GameplayOptions").transform.Find("Viewport").transform.Find("Content");
         _graphicOptions = transform.Find("GraphicOptions").transform.Find("Viewport").transform.Find("Content");
+        _audioOptions = transform.Find("SoundOptions").transform.Find("Viewport").transform.Find("Content");
 
         //Gameplay Settings
         _playerFieldOfView = _gameplayOptions.Find("FieldOfView").GetComponent<Slider>();
@@ -84,6 +93,11 @@ public class SettingsMenu : MonoBehaviour
         _shadowsDropdown = _graphicOptions.Find("Shadows").GetComponent<TMP_Dropdown>();
         _softShadowQualityDropdown = _graphicOptions.Find("Soft Shadow Quality").GetComponent<TMP_Dropdown>();
         _textureQualityDropdown = _graphicOptions.Find("Texture Quality").GetComponent<TMP_Dropdown>();
+
+        //Music Settings
+        _masterVolume = _audioOptions.Find("MasterVolume").GetComponent<Slider>();
+        _gameplayVolume = _audioOptions.Find("GameplayVolume").GetComponent<Slider>();
+        _musicVolume = _audioOptions.Find("MusicVolume").GetComponent<Slider>();
     }
 
     private void PopulateGraphicSettings()
@@ -173,6 +187,18 @@ public class SettingsMenu : MonoBehaviour
         _shadowsDropdown.value = PlayerPrefs.GetInt("Shadows", 2);
         _softShadowQualityDropdown.value = PlayerPrefs.GetInt("SoftShadows", 2);
         _textureQualityDropdown.value = PlayerPrefs.GetInt("TextureQuality", 0);
+
+        //SoundSettings
+        _masterVolume.value = PlayerPrefs.GetFloat("MasterVolume", 1);
+        _gameplayVolume.value = PlayerPrefs.GetFloat("GameplayVolume", 0.5f);
+        _musicVolume.value = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+
+        if(AudioManager.Instance != null)
+        {
+            AudioManager.Instance.MasterBus.setVolume(_masterVolume.value);
+            AudioManager.Instance.GameplayBus.setVolume(_gameplayVolume.value);
+            AudioManager.Instance.MusicBus.setVolume(_musicVolume.value);
+        }
     }
 
     public void ApplySettings()
@@ -207,6 +233,18 @@ public class SettingsMenu : MonoBehaviour
         PlayerPrefs.SetInt("TextureQuality", _textureQualityDropdown.value);
 
         GameManager.Instance.LoadGraphicSettings();
+
+        //Sound
+        PlayerPrefs.SetFloat("MasterVolume", _masterVolume.value);
+        PlayerPrefs.SetFloat("GameplayVolume", _gameplayVolume.value);
+        PlayerPrefs.SetFloat("MusicVolume", _musicVolume.value);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.MasterBus.setVolume(_masterVolume.value);
+            AudioManager.Instance.GameplayBus.setVolume(_gameplayVolume.value);
+            AudioManager.Instance.MusicBus.setVolume(_musicVolume.value);
+        }
 
         StartCoroutine(SettingsApplying());
 

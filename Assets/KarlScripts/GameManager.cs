@@ -101,7 +101,8 @@ public class GameManager : MonoBehaviour
 
             if(AudioManager.Instance != null)
             {
-                AudioManager.Instance.SetAudioPaused("Gameplay", true);
+                AudioManager.Instance.SetAudioPaused(AudioManager.Instance.GameplayBus, true);
+                AudioManager.Instance.SetAudioPaused(AudioManager.Instance.MusicBus, true);
             }
         }
         else if(!Paused && !PlayerDead)
@@ -112,7 +113,8 @@ public class GameManager : MonoBehaviour
 
             if (AudioManager.Instance != null)
             {
-                AudioManager.Instance.SetAudioPaused("Gameplay", false);
+                AudioManager.Instance.SetAudioPaused(AudioManager.Instance.GameplayBus, false);
+                AudioManager.Instance.SetAudioPaused(AudioManager.Instance.MusicBus, false);
             }
         }
     }
