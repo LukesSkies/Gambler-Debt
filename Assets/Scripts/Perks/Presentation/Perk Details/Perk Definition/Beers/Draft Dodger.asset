@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19d98c2290a6ff44915f4fde8300f58, type: 3}
+  m_Name: Draft Dodger
+  m_EditorClassIdentifier: 
+  perkName: Draft Dodger
+  worldPrefab: {fileID: 5061360615682015656, guid: f8676358b841b2e4f92a3d6921990133, type: 3}
+  effectType: 5
+  tierSprites:
+  - {fileID: 21300000, guid: 3425963e43b008241ada74ae40657d12, type: 3}
+  - {fileID: 21300000, guid: e46495d266b975b48bf600b00ba99f9c, type: 3}
+  - {fileID: 21300000, guid: 49bc77dddce57014c91b2ef17cecf0e5, type: 3}
+  triggerPopupSprite: {fileID: 21300000, guid: 5224f6d9dac6cf44e86fccdf92fb81d7, type: 3}
+  inspectSprite: {fileID: 0}
+  inspectScale: 1
+  cooldownDuration: 8
+  tierDescriptions:
+  - 'Sprinting within approximately 2 metres of an enemy briefly slows it for 2 seconds.
+
+    Cooldown:
+    8 seconds.'
+  - Activating the slow also increases reload speed by 15% for 4 seconds.
+  - Running past multiple enemies extends the slow effect by 0.5 seconds per additional
+    enemy.

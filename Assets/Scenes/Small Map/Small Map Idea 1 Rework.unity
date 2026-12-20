@@ -70579,6 +70579,9 @@ MonoBehaviour:
   _blackScreenFadeIn: {fileID: 1201330275}
   _hudFadeIn: {fileID: 852504303}
   _roundText: {fileID: 1390435060}
+  _roundCounterButton: {fileID: 0}
+  pointsForStartingNextRound: 2500
+  _playerPoints: {fileID: 0}
   ZombieSpawnRate: 0
   WalkingZombieSpeed: 1
   JoggingZombieSpeed: 2
@@ -90682,7 +90685,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.033333335
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: a9677a37852605c42a2006ce42bd7c1e, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: f7ccc00cc3c1b1a4294488e668d33f68, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &1489615476
 Transform:

@@ -82,46 +82,37 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4d4787334957f114a931fdebad98169d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6136311335398906109}
+      addedObject: {fileID: 1641688565645623049}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4d4787334957f114a931fdebad98169d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6965570346721773459}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4d4787334957f114a931fdebad98169d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 6136311335398906109}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4d4787334957f114a931fdebad98169d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 4550837474991978543}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4d4787334957f114a931fdebad98169d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4762116393947759983}
   m_SourcePrefab: {fileID: 100100000, guid: 4d4787334957f114a931fdebad98169d, type: 3}
 --- !u!1 &4492816542814359816 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4d4787334957f114a931fdebad98169d, type: 3}
   m_PrefabInstance: {fileID: 3645902520825408601}
   m_PrefabAsset: {fileID: 0}
---- !u!54 &6136311335398906109
-Rigidbody:
+--- !u!114 &1641688565645623049
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4492816542814359816}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 6
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 1
-  m_Constraints: 0
-  m_CollisionDetection: 1
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bb825ea2d68baf42898fde970c8cb4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!135 &6965570346721773459
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -143,6 +134,33 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.020694012
   m_Center: {x: 0, y: 0.0010758548, z: 0.0011659062}
+--- !u!54 &6136311335398906109
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4492816542814359816}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0.05
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 2
 --- !u!114 &4550837474991978543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155,5 +173,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a8876c217045324f818a4062023d92e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _timeUntilExplode: 3
-  _particles: {fileID: 5896054400969342820, guid: c61d99f166979a94399c4437bceb1ac0, type: 3}
+  fuseDuration: 3
+  explosionParticles: {fileID: 5896054400969342820, guid: c61d99f166979a94399c4437bceb1ac0, type: 3}
+  explosionRadius: 0.5
+  baseEnemyDamage: 300
+  randomEnemyDamageBonusMinimum: 100
+  randomEnemyDamageBonusMaximum: 199
+  grenadeHitPoints: 10
+  grenadeKillPoints: 100
+  enemyDamageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerDamageAtBlastCenter: 200
+  playerDamageAtBlastEdge: 75
+  playerDamageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  explosionTriggerLifetime: 0.2
+  maximumRicochets: 4
+  bounceVelocityRetention: 0.72
+  minimumBounceSpeed: 0.75
+  postLimitSlideRetention: 0.55
+  spinRetention: 0.8
+  contactSeparationPadding: 0.015
+  logRicochetDebug: 0
+  physicalCollider: {fileID: 6965570346721773459}
+  explosionTrigger: {fileID: 4762116393947759983}
+--- !u!135 &4762116393947759983
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4492816542814359816}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}

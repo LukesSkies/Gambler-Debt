@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19d98c2290a6ff44915f4fde8300f58, type: 3}
+  m_Name: Bottom Shelf
+  m_EditorClassIdentifier: 
+  perkName: Bottom Shelf
+  worldPrefab: {fileID: 5061360615682015656, guid: 3443f31ba1ad3b040a9a60acc4ea7d8e, type: 3}
+  effectType: 3
+  tierSprites:
+  - {fileID: 21300000, guid: 3425963e43b008241ada74ae40657d12, type: 3}
+  - {fileID: 21300000, guid: e46495d266b975b48bf600b00ba99f9c, type: 3}
+  - {fileID: 21300000, guid: 49bc77dddce57014c91b2ef17cecf0e5, type: 3}
+  triggerPopupSprite: {fileID: 21300000, guid: f68249793f7aa82478c04b91b8477764, type: 3}
+  inspectSprite: {fileID: 0}
+  inspectScale: 1
+  cooldownDuration: 0
+  tierDescriptions:
+  - Increases the time available during the last-stand state by 30%.
+  - Prevents Bottom Shelf from being lost the first time you are downed and revived
+    each round.
+  - Once per run, dying skips the death mini-game and uses the normal respawn process
+    instead.

@@ -81,10 +81,11 @@ GameObject:
   - component: {fileID: 6718803396482829996}
   - component: {fileID: 4545004600554153645}
   - component: {fileID: 1991981842489383373}
-  - component: {fileID: 8409654595962199944}
+  - component: {fileID: 1568351622043408318}
   - component: {fileID: 1031459169419395520}
-  - component: {fileID: 4898241869554890495}
   - component: {fileID: 75004881588730362}
+  - component: {fileID: 8409654595962199944}
+  - component: {fileID: 4898241869554890495}
   m_Layer: 11
   m_Name: Enemy
   m_TagString: EnemyBase
@@ -160,28 +161,18 @@ MonoBehaviour:
   EnemySpawner: {fileID: 0}
   _debugAnimator: {fileID: 4898241869554890495}
   EnemyColliders: []
---- !u!195 &8409654595962199944
-NavMeshAgent:
+--- !u!114 &1568351622043408318
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3843171908507042558}
   m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.35
-  m_Speed: 0.75
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 0
-  m_AutoRepath: 1
-  m_Height: 1.6
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfccb09a85ca88844b7624ee46477de0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!54 &1031459169419395520
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -209,28 +200,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 1
---- !u!95 &4898241869554890495
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3843171908507042558}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a83d261d663310a4e89302bd18cbd846, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!136 &75004881588730362
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -254,6 +223,50 @@ CapsuleCollider:
   m_Height: 1.6842737
   m_Direction: 1
   m_Center: {x: -0.011915207, y: 0.7923527, z: 0}
+--- !u!195 &8409654595962199944
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3843171908507042558}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.35
+  m_Speed: 100
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 0
+  m_AutoRepath: 1
+  m_Height: 1.6
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!95 &4898241869554890495
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3843171908507042558}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a83d261d663310a4e89302bd18cbd846, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7780702478193077952
 GameObject:
   m_ObjectHideFlags: 0

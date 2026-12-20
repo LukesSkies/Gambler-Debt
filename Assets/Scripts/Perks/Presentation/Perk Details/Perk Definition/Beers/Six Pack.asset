@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19d98c2290a6ff44915f4fde8300f58, type: 3}
+  m_Name: Six Pack
+  m_EditorClassIdentifier: 
+  perkName: Six Pack
+  worldPrefab: {fileID: 5061360615682015656, guid: 05b5a5f8e30fb064baeb7123d54a1530, type: 3}
+  effectType: 1
+  tierSprites:
+  - {fileID: 21300000, guid: 3425963e43b008241ada74ae40657d12, type: 3}
+  - {fileID: 21300000, guid: e46495d266b975b48bf600b00ba99f9c, type: 3}
+  - {fileID: 21300000, guid: 49bc77dddce57014c91b2ef17cecf0e5, type: 3}
+  triggerPopupSprite: {fileID: 0}
+  inspectSprite: {fileID: 0}
+  inspectScale: 1
+  cooldownDuration: 0
+  tierDescriptions:
+  - Increases maximum health enough to survive one additional standard enemy hit.
+  - Increases maximum health further, reaching a second additional-hit threshold.
+  - Improves passive health regeneration by 25%. Regeneration still respects other
+    effects that delay healing.

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19d98c2290a6ff44915f4fde8300f58, type: 3}
+  m_Name: Hair of the dog
+  m_EditorClassIdentifier: 
+  perkName: Hair of the dog
+  worldPrefab: {fileID: 5061360615682015656, guid: f4f8122df6d486c41b6b81ba3b4bc80c, type: 3}
+  effectType: 6
+  tierSprites:
+  - {fileID: 21300000, guid: 3425963e43b008241ada74ae40657d12, type: 3}
+  - {fileID: 21300000, guid: e46495d266b975b48bf600b00ba99f9c, type: 3}
+  - {fileID: 21300000, guid: 49bc77dddce57014c91b2ef17cecf0e5, type: 3}
+  triggerPopupSprite: {fileID: 21300000, guid: 98d59c0f95346b44084aa621fba2b9b3, type: 3}
+  inspectSprite: {fileID: 0}
+  inspectScale: 1
+  cooldownDuration: 10
+  tierDescriptions:
+  - Increases weapon fire rate by 7%.
+  - 'Killing two enemies within 3 seconds has a 20% chance to return 2 rounds to
+    your magazine. Cooldown: 10 seconds.'
+  - Hitting the same enemy twice within 1 second causes the second hit to deal 20%
+    additional damage. The bonus can be activated once every 2 seconds per enemy.
